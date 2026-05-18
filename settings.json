@@ -1,0 +1,248 @@
+{
+  // ============================================================
+  // [PESSOAL] Aparência — tema, ícones, zoom, layout
+  // Pode trocar à vontade, não afeta o padrão do projeto.
+  // ============================================================
+  "window.zoomLevel": 0.5,
+  "workbench.colorTheme": "Dracula Theme Soft",
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.editor.labelFormat": "medium",
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.editorAssociations": {
+    "*.pdf": "default"
+  },
+  "workbench.secondarySideBar.showLabels": false,
+  "workbench.tree.indent": 16,
+  "workbench.tree.renderIndentGuides": "always",
+  "workbench.list.smoothScrolling": true,
+
+  "material-icon-theme.folders.theme": "specific",
+  "material-icon-theme.folders.color": "#26a69a",
+  "material-icon-theme.activeIconPack": "react",
+
+  // ============================================================
+  // [PESSOAL] Explorer — agrupamento de arquivos
+  // File nesting é só visual. Mantém a árvore limpa.
+  // ============================================================
+  "breadcrumbs.enabled": true,
+  "explorer.compactFolders": false,
+  "explorer.confirmDelete": false,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, npm-shrinkwrap.json",
+    "tsconfig.json": "tsconfig.*.json, jsconfig.json",
+    "next.config.js": "next-env.d.ts, middleware.ts, middleware.js, instrumentation.ts, instrumentation.js",
+    "app.json": "app.config.js, app.config.ts, eas.json, store.config.json",
+    "metro.config.js": "babel.config.js, react-native.config.js",
+    ".env": ".env.*, .env.local, .env.development, .env.production, .env.test"
+  },
+
+  // ============================================================
+  // [PESSOAL] Fonte e visual do editor
+  // Cada dev configura como quiser. NÃO faz parte do padrão.
+  // ============================================================
+  "editor.fontSize": 16,
+  "editor.lineHeight": 1.8,
+  "editor.fontFamily": "'JetBrains Mono', Consolas, 'Courier New', monospace",
+  "editor.fontLigatures": true,
+  "editor.minimap.enabled": false,
+  "editor.smoothScrolling": true,
+  "editor.stickyScroll.enabled": true,
+  "editor.stickyScroll.maxLineCount": 5,
+  "editor.semanticHighlighting.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.indentation": true,
+  "editor.guides.highlightActiveIndentation": true,
+  "editor.renderWhitespace": "none",
+  "editor.linkedEditing": true,
+  "editor.inlineSuggest.enabled": true,
+  "editor.inlayHints.enabled": "onUnlessPressed",
+  "editor.suggestSelection": "recentlyUsedByPrefix",
+  "editor.snippetSuggestions": "top",
+  "editor.tabCompletion": "on",
+  // Esconde a scrollbar vertical (mantém só o scroll do mouse/trackpad)
+  "editor.scrollbar.vertical": "hidden",
+
+  // ============================================================
+  // [RECOMENDADO] Réguas e wrap visual
+  // 80/120 segue o padrão do Prettier do projeto. Pode ajustar.
+  // ============================================================
+  "editor.rulers": [80, 120],
+  "editor.wordWrap": "bounded",
+  "editor.wordWrapColumn": 120,
+
+  // ============================================================
+  // [PROJETO] Indentação — 2 espaços
+  // Combina com Prettier/ESLint do projeto. NÃO mexer.
+  // ============================================================
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": true,
+
+  // ============================================================
+  // [PROJETO] Format on save + ESLint fix on save
+  // Garante código formatado e linted antes do commit.
+  // OBRIGATÓRIO para manter o padrão do time.
+  // ============================================================
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.renderFinalNewline": "on",
+  "editor.codeActionsOnSaveTimeout": 2000,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    // [PESSOAL] organizeImports — o projeto usa ordem de imports do ESLint.
+    // Deixe "never" se quiser deixar só o ESLint decidir.
+    "source.organizeImports": "explicit"
+  },
+
+  // ============================================================
+  // [PROJETO] Arquivos — EOL, final newline, trim whitespace
+  // Evita ruído de diff entre Windows/Mac/Linux. OBRIGATÓRIO.
+  // ============================================================
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+
+  // [PESSOAL] Auto save desligado — preferência sua.
+  "files.autoSave": "off",
+
+  // ============================================================
+  // [RECOMENDADO] Excluir pastas pesadas do watcher e da busca
+  // Melhora performance. Pode adicionar/remover conforme seu setup.
+  // ============================================================
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.expo/**": true,
+    "**/.next/**": true,
+    "**/android/.gradle/**": true,
+    "**/android/app/build/**": true,
+    "**/android/build/**": true,
+    "**/ios/Pods/**": true,
+    "**/ios/build/**": true,
+    "**/coverage/**": true,
+    "**/dist/**": true
+  },
+  "search.useIgnoreFiles": true,
+  "search.useGlobalIgnoreFiles": true,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.expo": true,
+    "**/.next": true,
+    "**/android/.gradle": true,
+    "**/android/app/build": true,
+    "**/android/build": true,
+    "**/ios/Pods": true,
+    "**/ios/build": true,
+    "**/coverage": true,
+    "**/dist": true
+  },
+
+  // ============================================================
+  // [PROJETO] Prettier + ESLint
+  // Prettier formata, ESLint NÃO formata (só lint). OBRIGATÓRIO.
+  // requireConfig=true garante que só formata se houver config do projeto.
+  // ============================================================
+  "prettier.requireConfig": true,
+  "prettier.useEditorConfig": true,
+  "eslint.format.enable": false,
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+
+  // ============================================================
+  // [PROJETO] TypeScript — auto imports e move refactor
+  // Mantém imports consistentes (alias @/ do projeto).
+  // ============================================================
+  "js/ts.suggest.autoImports": true,
+  "js/ts.updateImportsOnFileMove.enabled": "always",
+  "js/ts.preferences.importModuleSpecifier": "shortest",
+  // [PESSOAL] inlay hints — só nomes de parâmetro literais.
+  "js/ts.inlayHints.parameterNames.enabled": "literals",
+  // [RECOMENDADO] Aumenta memória do tsserver (projetos grandes).
+  "js/ts.tsserver.maxMemory": 4096,
+
+  // ============================================================
+  // [PROJETO] Emmet em JSX/TSX — necessário pra autocompletar tags
+  // ============================================================
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact",
+    "typescript": "typescriptreact"
+  },
+
+  // ============================================================
+  // [PESSOAL] Terminal — shell, fonte, scrollback
+  // ============================================================
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.fontFamily": "JetBrains Mono",
+  "terminal.integrated.scrollback": 20000,
+  "terminal.integrated.env.osx": {},
+  "terminal.integrated.env.windows": {},
+
+  // ============================================================
+  // [PESSOAL] Git — comportamento do VSCode com Git
+  // autofetch e smart commit são conveniência, cada um escolhe.
+  // ============================================================
+  "git.autofetch": true,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "diffEditor.ignoreTrimWhitespace": true,
+  "problems.showCurrentInStatus": true,
+
+  // ============================================================
+  // [PESSOAL] Extensões opcionais (ChatGPT/Copilot Chat)
+  // ============================================================
+  "chatgpt.runCodexInWindowsSubsystemForLinux": true,
+  "chat.tools.terminal.outputLocation": "chat",
+
+  // ============================================================
+  // [PROJETO] Formatter por linguagem — Prettier em tudo
+  // Garante que TODO mundo usa Prettier (não o formatter default do VSCode).
+  // OBRIGATÓRIO — instale a extensão "esbenp.prettier-vscode".
+  // ============================================================
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[scss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    // [PESSOAL] wrap "on" só em markdown — facilita leitura.
+    "editor.wordWrap": "on"
+  }
+}
